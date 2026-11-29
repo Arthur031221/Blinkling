@@ -16,6 +16,7 @@ test("start with Claude Code is on until the user turns it off", async () => {
     language: "system",
     costumeEffects: true,
     idleGrumble: true,
+    sayInbox: false,
   });
 });
 
@@ -42,6 +43,21 @@ test("the idle chatter is on until turned off, and the choice is kept", async ()
   assert.equal(createSettingsStore(file).get().idleGrumble, true);
 });
 
+test("lines from other apps are off until turned on, and the choice is kept", async () => {
+  const dir = await home();
+  const file = join(dir, "settings.json");
+  assert.equal(createSettingsStore(file).get().sayInbox, false);
+  createSettingsStore(file).set({ sayInbox: true });
+  assert.equal(createSettingsStore(file).get().sayInbox, true);
+  assert.throws(() => createSettingsStore(file).set({ sayInbox: 1 }));
+  assert.equal(createSettingsStore(file).get().sayInbox, true);
+  // Only a real `true` in the file turns it on.
+  for (const text of ['{"sayInbox":"true"}', '{"sayInbox":1}', "{", "null"]) {
+    await writeFile(file, text);
+    assert.equal(createSettingsStore(file).get().sayInbox, false, text);
+  }
+});
+
 test("a change is written where the launcher reads it", async () => {
   const dir = await home();
   const store = createSettingsStore(join(dir, "settings.json"));
@@ -57,6 +73,7 @@ test("a change is written where the launcher reads it", async () => {
     language: "system",
     costumeEffects: true,
     idleGrumble: true,
+    sayInbox: false,
   });
 });
 

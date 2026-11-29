@@ -32,6 +32,7 @@ const change = rows.hotkey.change;
 const start = $("#start-switch");
 const costume = $("#costume-switch");
 const idleGrumble = $("#grumble-switch");
+const sayInbox = $("#say-switch");
 const pickRow = $("#row-pick");
 const language = $("#language-select");
 
@@ -97,6 +98,8 @@ function render() {
   costume.setAttribute("aria-label", t("costumeEffects"));
   idleGrumble.setAttribute("aria-checked", String(state.idleGrumble));
   idleGrumble.setAttribute("aria-label", t("idleGrumble"));
+  sayInbox.setAttribute("aria-checked", String(state.sayInbox));
+  sayInbox.setAttribute("aria-label", t("sayInbox"));
   pickRow.hidden = !state.pickKeys;
   pickRow
     .querySelector("[role=radiogroup]")
@@ -185,6 +188,10 @@ start.addEventListener("click", async () => {
 });
 idleGrumble.addEventListener("click", async () => {
   await apply("idleGrumble", !state.idleGrumble);
+  render();
+});
+sayInbox.addEventListener("click", async () => {
+  await apply("sayInbox", !state.sayInbox);
   render();
 });
 for (const button of pickRow.querySelectorAll("[data-pick]"))

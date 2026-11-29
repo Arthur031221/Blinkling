@@ -85,6 +85,7 @@ import { createGuideOffer, SAVE_ACTION } from "../guides/offer.mjs";
 import { armHardQuitDeadline, armQuitWatchdog } from "./quit.mjs";
 import { createQuitKey } from "./quit-key.mjs";
 import { HotkeyStore } from "../capture/hotkey.mjs";
+import { createSayInbox } from "../say/inbox.mjs";
 let features;
 const companionModule = new URL("../companion/host.mjs", import.meta.url);
 const companionDirectory = existsSync(fileURLToPath(companionModule))
@@ -728,6 +729,55 @@ ipcMain.on("blinkling:regions", (event, value, parts = {}) => {
   } else if (!drag && process.platform === "win32" && regions.length)
     blink.setShape(shapeNow());
 });
+/** Lines other programs on this computer ask Blink to say (docs/SAY-INBOX.md).
+ * Off until the switch in Settings is turned on: only then do the two folders
+ * exist and get looked at. A line is plain text for Blink's own window and is
+ * never passed to a session. One line is up at a time. */
+let sayLine = null;
+/** Seconds the window gets, past the time on show, to say how the line ended. */
+const SAY_GRACE = 5;
+const sayHide = () => {
+  if (!blink.isDestroyed())
+    blink.webContents.send("blinkling:shell", { type: "say-line", line: null });
+};
+const sayEnd = (outcome) => {
+  if (!sayLine) return;
+  const { settle, timer } = sayLine;
+  sayLine = null;
+  clearTimeout(timer);
+  settle(outcome);
+};
+const sayInbox = createSayInbox({
+  directory: join(app.getPath("userData"), "say"),
+  show: (message) =>
+    new Promise((settle) => {
+      // Never over an open card, and never when Blink cannot be seen.
+      if (quitting || blink.isDestroyed() || !blink.isVisible() || chatOpen)
+        return settle({ result: "not_shown" });
+      // The window reports the end itself; this is for one that never does.
+      const longest = (message.ttl + SAY_GRACE) * 1000;
+      const timer = setTimeout(() => {
+        sayHide();
+        sayEnd({ result: "timeout" });
+      }, longest);
+      sayLine = { id: message.id, settle, timer };
+      blink.webContents.send("blinkling:shell", {
+        type: "say-line",
+        line: {
+          id: message.id,
+          text: message.text,
+          buttons: message.buttons,
+          ttl: message.ttl,
+        },
+      });
+    }),
+});
+const sayInboxChanged = (on) => {
+  if (on) return void sayInbox.start();
+  sayInbox.stop();
+  sayHide();
+  sayEnd({ result: "not_shown" });
+};
 ipcMain.handle("blinkling:shell", async (event, command) => {
   if (!trusted(event) || !validCommand(command, blink.getBounds()))
     throw new Error("Invalid shell command");
@@ -844,6 +894,15 @@ ipcMain.handle("blinkling:shell", async (event, command) => {
   } else if (command.type === "fan-labels-seen") {
     if (!fromBlink) throw new Error("Invalid fan label report");
     uiOnce.take("fan-labels");
+  } else if (command.type === "say-line") {
+    if (!fromBlink) throw new Error("Invalid say report");
+    // Only the line that is up can end; a late or made-up report is dropped.
+    if (sayLine?.id === command.id)
+      sayEnd(
+        command.result === "button"
+          ? { result: "button", button: command.button }
+          : { result: command.result },
+      );
   }
   broadcast();
   return snapshot();
@@ -1691,6 +1750,7 @@ const settings = installSettings({
       idleGrumble = on;
       broadcast();
     },
+    sayInboxChanged,
     languageChanged: (chosen) => {
       locale = changeSystemLocale({ app, chosen });
       broadcast();
@@ -1699,6 +1759,7 @@ const settings = installSettings({
 });
 costumeEffects = settings.store.get().costumeEffects !== false;
 idleGrumble = settings.store.get().idleGrumble !== false;
+if (settings.store.get().sayInbox === true) sayInboxChanged(true);
 // The image viewer covers the display Blink is on; while it is up the machine
 // knows, so Blink holds still behind it.
 const viewer = installViewer({
@@ -1906,6 +1967,9 @@ app.on("before-quit", (event) => {
   // The watchdog armed at the first request covers a stuck session or helper
   // here and a quit that stalls after disposal.
   features.dispose();
+  // A line still up is answered before the folders stop being looked at.
+  sayInbox.stop();
+  sayEnd({ result: "not_shown" });
   // Blink waves goodbye while the rest shuts down.
   const leaving = showsMotions && !quickQuit && blink.isVisible();
   if (leaving) motion("leave");

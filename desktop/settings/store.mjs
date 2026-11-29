@@ -8,6 +8,7 @@ const DEFAULTS = Object.freeze({
   startWithClaudeCode: true,
   costumeEffects: true,
   idleGrumble: true,
+  sayInbox: false,
   language: "system",
 });
 const isBoolean = (value) => typeof value === "boolean";
@@ -16,6 +17,7 @@ const CHECKS = Object.freeze({
   startWithClaudeCode: isBoolean,
   costumeEffects: isBoolean,
   idleGrumble: isBoolean,
+  sayInbox: isBoolean,
   language: isLanguage,
 });
 

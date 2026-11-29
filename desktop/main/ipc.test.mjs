@@ -31,6 +31,26 @@ test("shell IPC admits only narrow gestures and boolean state, never arbitrary p
   ])
     assert.equal(validCommand(c), false);
 });
+test("the end of a line from the say inbox is one of three outcomes and a safe button id", () => {
+  for (const c of [
+    { type: "say-line", id: "dots-1", result: "dismissed" },
+    { type: "say-line", id: "dots-1", result: "timeout" },
+    { type: "say-line", id: "dots-1", result: "button", button: "mute_1h" },
+  ])
+    assert.equal(validCommand(c), true, JSON.stringify(c));
+  for (const c of [
+    { type: "say-line" },
+    { type: "say-line", id: "dots-1" },
+    { type: "say-line", id: "dots-1", result: "not_shown" },
+    { type: "say-line", id: "dots-1", result: "button" },
+    { type: "say-line", id: "dots-1", result: "button", button: "../x" },
+    { type: "say-line", id: "dots-1", result: "dismissed", button: "ok" },
+    { type: "say-line", id: "../dots", result: "dismissed" },
+    { type: "say-line", id: 7, result: "dismissed" },
+    { type: "say-line", id: "dots-1", result: "dismissed", text: "hello" },
+  ])
+    assert.equal(validCommand(c), false, JSON.stringify(c));
+});
 test("input regions reject nonfinite, unbounded, fractional, oversized and empty rectangles", () => {
   const b = { width: 500, height: 500 };
   assert.equal(

@@ -37,6 +37,7 @@ async function setup({
     guide: 0,
     languages: [],
     grumbles: [],
+    says: [],
     restored: 0,
     remembered: 0,
   };
@@ -89,6 +90,7 @@ async function setup({
       guide: () => void log.guide++,
       languageChanged: (value) => void log.languages.push(value),
       idleGrumbleChanged: (on) => void log.grumbles.push(on),
+      sayInboxChanged: (on) => void log.says.push(on),
     },
     focus: {
       remember: async () => void log.remembered++,
@@ -283,6 +285,28 @@ test("the idle chatter switch is stored, shown in the state and told to the shel
   });
   assert.equal(on.state.idleGrumble, true);
   assert.deepEqual(log.grumbles, [false, true]);
+});
+
+test("lines from other apps start off; the switch is stored and told to the shell", async () => {
+  const { ask, log, dir } = await setup();
+  assert.equal((await ask("blinkling:settings-ready")).sayInbox, false);
+  const refused = await ask("blinkling:settings-set", {
+    key: "sayInbox",
+    value: "on",
+  });
+  assert.equal(refused.ok, false);
+  assert.deepEqual(log.says, []);
+  const on = await ask("blinkling:settings-set", {
+    key: "sayInbox",
+    value: true,
+  });
+  assert.equal(on.state.sayInbox, true);
+  assert.equal(
+    createSettingsStore(join(dir, "settings.json")).get().sayInbox,
+    true,
+  );
+  await ask("blinkling:settings-set", { key: "sayInbox", value: false });
+  assert.deepEqual(log.says, [true, false]);
 });
 
 test("unknown settings and wrong types are refused without a throw", async () => {
