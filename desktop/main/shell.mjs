@@ -318,6 +318,7 @@ const snapshot = () => ({
   chatFocused: !!composer && !composer.isDestroyed() && composer.isFocused(),
   autoExplain,
   costume: costumeWorn(),
+  idleGrumble,
   debugHit: process.env.BLINKLING_DEBUG_HIT === "1",
   theme: nativeTheme.shouldUseDarkColors ? "dark" : "light",
   locale,
@@ -1162,6 +1163,8 @@ ipcMain.handle("blinkling:send", async (event, turn) => {
 /** The costume switch in Settings: on, Blink wears the chosen model's piece and
  * plays a scene when the model or the effort changes. */
 let costumeEffects = true;
+/** The idle chatter switch in Settings: off, Blink never thinks out loud. */
+let idleGrumble = true;
 /** The family whose piece Blink wears now, or null. */
 const costumeWorn = () =>
   costumeEffects
@@ -1684,6 +1687,10 @@ const settings = installSettings({
       costumeEffects = on;
       broadcast();
     },
+    idleGrumbleChanged: (on) => {
+      idleGrumble = on;
+      broadcast();
+    },
     languageChanged: (chosen) => {
       locale = changeSystemLocale({ app, chosen });
       broadcast();
@@ -1691,6 +1698,7 @@ const settings = installSettings({
   },
 });
 costumeEffects = settings.store.get().costumeEffects !== false;
+idleGrumble = settings.store.get().idleGrumble !== false;
 // The image viewer covers the display Blink is on; while it is up the machine
 // knows, so Blink holds still behind it.
 const viewer = installViewer({

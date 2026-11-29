@@ -11,6 +11,7 @@ const HELP = new Set(["welcome", "guide"]);
  * win: {webContents, isDestroyed, isVisible, isFocused, setBounds, showInactive,
  *   hide, focus}; ipc: {on, handle}; store: settings store; hotkey: {get, set}; quitKey: {get, set};
  * pickKey: {get, set} (used on macOS only); host: {welcome, guide,
+ *   costumeEffectsChanged(on), idleGrumbleChanged(on),
  *   languageChanged(value)}, where languageChanged puts every window into the
  *   new language in place; `locale` may be a function, read on each use;
  * focus: {remember, activate, restore}. */
@@ -53,6 +54,7 @@ export function createSettingsController({
     pickKeys: mac ? [...PICK_KEYS] : null,
     startWithClaudeCode: store.get().startWithClaudeCode,
     costumeEffects: store.get().costumeEffects,
+    idleGrumble: store.get().idleGrumble,
     language: store.get().language,
     languages: LOCALES.map((code) => ({ code, name: LANGUAGE_NAMES[code] })),
   });
@@ -118,6 +120,12 @@ export function createSettingsController({
         if (typeof value !== "boolean") return refuse();
         store.set({ costumeEffects: value });
         host.costumeEffectsChanged?.(value);
+        return { ok: true, state: view() };
+      }
+      if (key === "idleGrumble") {
+        if (typeof value !== "boolean") return refuse();
+        store.set({ idleGrumble: value });
+        host.idleGrumbleChanged?.(value);
         return { ok: true, state: view() };
       }
       if (key === "language") {

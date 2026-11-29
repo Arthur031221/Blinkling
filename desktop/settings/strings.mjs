@@ -23,6 +23,9 @@ export const strings = {
     costumeEffects: "Costume effects",
     costumeEffectsHint:
       "Blink wears a piece for the chosen model and plays a short scene when it changes",
+    idleGrumble: "Idle chatter",
+    idleGrumbleHint:
+      "After a quiet minute Blink says a short line from the edge. Off, it stays quiet",
     language: "Language",
     languageHint:
       "Every Blink window changes to the language you choose at once",
@@ -63,6 +66,8 @@ export const strings = {
     costumeEffects: "服裝特效",
     costumeEffectsHint:
       "依所選模型讓 Blink 穿上一件配件，切換時播放短短的變身動畫",
+    idleGrumble: "閒置碎念",
+    idleGrumbleHint: "安靜一分鐘後，Blink 會在邊緣說一句話。關閉後就不再說",
     language: "語言",
     languageHint: "選擇後所有 Blink 視窗會立刻改用該語言",
     languageSystem: "跟隨電腦",
@@ -101,6 +106,8 @@ export const strings = {
     costumeEffects: "服装特效",
     costumeEffectsHint:
       "按所选模型让 Blink 穿上一件配饰，切换时播放简短的变身动画",
+    idleGrumble: "空闲碎碎念",
+    idleGrumbleHint: "安静一分钟后，Blink 会在边缘说一句话。关闭后就不再说",
     language: "语言",
     languageHint: "选择后所有 Blink 窗口会立刻改用该语言",
     languageSystem: "跟随电脑",
@@ -140,6 +147,9 @@ export const strings = {
     costumeEffects: "コスチューム演出",
     costumeEffectsHint:
       "選んだモデルに合わせて Blink が小物を身につけ、切り替え時に短い変身シーンを流します",
+    idleGrumble: "ひとりごと",
+    idleGrumbleHint:
+      "1 分ほど静かだと Blink が端でひとこと話します。オフにすると話しません",
     language: "言語",
     languageHint: "選ぶと Blink のすべてのウィンドウがすぐにその言語になります",
     languageSystem: "コンピューターに合わせる",
@@ -182,6 +192,9 @@ export const strings = {
     costumeEffects: "의상 효과",
     costumeEffectsHint:
       "선택한 모델에 맞는 소품을 Blink가 착용하고, 바꿀 때 짧은 변신 장면을 보여 줍니다",
+    idleGrumble: "혼잣말",
+    idleGrumbleHint:
+      "1분쯤 조용하면 Blink가 가장자리에서 한마디 합니다. 끄면 말하지 않습니다",
     language: "언어",
     languageHint: "선택하면 Blink의 모든 창이 바로 그 언어로 바뀝니다",
     languageSystem: "컴퓨터와 같게",
@@ -223,6 +236,9 @@ export const strings = {
     costumeEffects: "Kostümeffekte",
     costumeEffectsHint:
       "Blink trägt ein Teil zum gewählten Modell und spielt beim Wechsel eine kurze Szene",
+    idleGrumble: "Selbstgespräche",
+    idleGrumbleHint:
+      "Nach einer ruhigen Minute sagt Blink am Rand einen kurzen Satz. Aus bleibt es still",
     language: "Sprache",
     languageHint: "Alle Blink-Fenster wechseln sofort in die gewählte Sprache",
     languageSystem: "Wie der Computer",
@@ -264,6 +280,9 @@ export const strings = {
     costumeEffects: "Efectos de disfraz",
     costumeEffectsHint:
       "Blink lleva una pieza del modelo elegido y muestra una escena corta al cambiar",
+    idleGrumble: "Comentarios en reposo",
+    idleGrumbleHint:
+      "Tras un minuto de calma, Blink dice una frase corta desde el borde. Apagado, se queda callado",
     language: "Idioma",
     languageHint:
       "Todas las ventanas de Blink cambian al instante al idioma que elijas",
@@ -309,6 +328,9 @@ export const strings = {
     costumeEffects: "Effets de costume",
     costumeEffectsHint:
       "Blink porte une pièce du modèle choisi et joue une courte scène au changement",
+    idleGrumble: "Petites phrases au repos",
+    idleGrumbleHint:
+      "Après une minute de calme, Blink dit une courte phrase depuis le bord. Désactivé, il reste silencieux",
     language: "Langue",
     languageHint:
       "Toutes les fenêtres de Blink passent aussitôt à la langue choisie",
@@ -353,6 +375,9 @@ export const strings = {
     costumeEffects: "Efeitos de fantasia",
     costumeEffectsHint:
       "O Blink usa uma peça do modelo escolhido e mostra uma cena curta ao trocar",
+    idleGrumble: "Comentários em repouso",
+    idleGrumbleHint:
+      "Depois de um minuto de calma, o Blink diz uma frase curta na borda. Desligado, ele fica quieto",
     language: "Idioma",
     languageHint:
       "Todas as janelas do Blink mudam na hora para o idioma escolhido",
