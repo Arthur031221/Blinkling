@@ -1,3 +1,5 @@
+import { validSayButton, validSayId } from "../say/message.mjs";
+
 const types = new Set([
   "state",
   "drag",
@@ -9,6 +11,7 @@ const types = new Set([
   "grumble",
   "alert",
   "swallowed",
+  "say-line",
 ]);
 export function validCommand(command, bounds) {
   if (command?.type === "drag-end" || command?.type === "glide-end")
@@ -54,6 +57,18 @@ export function validCommand(command, bounds) {
     return (
       typeof command.value === "boolean" &&
       Object.keys(command).every((k) => ["type", "value"].includes(k))
+    );
+  // How a line from the say inbox ended, as Blink's window saw it.
+  if (command.type === "say-line")
+    return (
+      validSayId(command.id) &&
+      ["button", "dismissed", "timeout"].includes(command.result) &&
+      (command.result === "button"
+        ? validSayButton(command.button)
+        : !("button" in command)) &&
+      Object.keys(command).every((k) =>
+        ["type", "id", "result", "button"].includes(k),
+      )
     );
   if (command.type === "click")
     return (

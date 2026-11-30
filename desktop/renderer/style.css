@@ -290,6 +290,55 @@ button svg {
   border: 1px solid var(--line);
   line-height: 1;
 }
+/* A line another program asked Blink to say. Unlike the idle thought it takes
+ * clicks: up to three buttons and a close button. Nothing here animates. */
+#say {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: 280px;
+  padding: 12px 34px 12px 16px;
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  font-size: var(--type-s);
+  line-height: 1.4;
+}
+#say-text {
+  margin: 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+#say-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+#say-buttons button {
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  font-size: var(--type-s);
+}
+#say-close {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  border: 0;
+  line-height: 1;
+}
 [hidden] {
   display: none !important;
 }

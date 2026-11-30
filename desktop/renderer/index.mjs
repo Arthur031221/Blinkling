@@ -32,6 +32,44 @@ const grumbler = createGrumbler({ count: GRUMBLES });
 const grumble = document.querySelector("#grumble");
 let grumbling = null;
 const status = document.querySelector("#status");
+// A line another program asked Blink to say (docs/SAY-INBOX.md): plain text,
+// up to three buttons and a close button, beside Blink like the idle thought.
+const sayNode = document.querySelector("#say");
+const sayText = document.querySelector("#say-text");
+const sayButtons = document.querySelector("#say-buttons");
+/** The line on show: its id and when its time is up. */
+let saying = null;
+/** Take the line away. With a result, main is told how it ended. */
+function endSay(result, button) {
+  if (!saying) return;
+  const { id } = saying;
+  saying = null;
+  sayNode.hidden = true;
+  if (!result) return;
+  const report = { type: "say-line", id, result };
+  if (result === "button") report.button = button;
+  void api.shell(report).catch(() => {});
+}
+function startSay(line) {
+  endSay(null);
+  // Text from outside is only ever text.
+  sayText.textContent = line.text;
+  sayButtons.replaceChildren(
+    ...line.buttons.map(({ id, label }) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("click", () => endSay("button", id));
+      return button;
+    }),
+  );
+  sayButtons.hidden = line.buttons.length === 0;
+  saying = { id: line.id, until: performance.now() + line.ttl * 1000 };
+  sayNode.hidden = false;
+}
+document
+  .querySelector("#say-close")
+  .addEventListener("click", () => endSay("dismissed"));
 const mutter = createMutter({ node: document.querySelector("#mutter") });
 const mutterNode = document.querySelector("#mutter");
 // When each one-off motion last started. Main decides when one plays and sends
@@ -381,8 +419,12 @@ async function action(id) {
       grumbling: grumbling !== null,
     });
     // Idle for a minute, Blink thinks out loud. Anything that keeps it busy
-    // or any use of the app starts the quiet again.
+    // or any use of the app starts the quiet again. With the switch in
+    // Settings off it never does, and a line on show goes away.
+    if (saying && now >= saying.until) endSay("timeout");
     const busy =
+      shell.idleGrumble === false ||
+      saying !== null ||
       session.expression !== "idle" ||
       shell.chatOpen ||
       !!shell.drag ||
@@ -404,6 +446,7 @@ async function action(id) {
         status.dataset.shown === "true" ? placeStatus(status, current) : null,
       ],
       [mutterNode, mutter.shown ? placeStatus(mutterNode, current) : null],
+      [sayNode, saying ? placeGrumble(sayNode) : null],
     ];
     // The machine in main decides when the fan shows: after the pointer has
     // rested on Blink, never over an open card.
@@ -440,6 +483,15 @@ async function action(id) {
         ...scanlines([roundedRect(x.x, x.y, x.width, x.height, 12)], size),
       );
     }
+    // The line's buttons take clicks, so its box is part of the click area.
+    const said = saying ? sayNode.getBoundingClientRect() : null;
+    if (said?.width > 0)
+      all.push(
+        ...scanlines(
+          [roundedRect(said.x, said.y, said.width, said.height, 20)],
+          size,
+        ),
+      );
     hit = body;
     if (shell.debugHit) {
       hitOverlay ??= createHitOverlay(document.body);
@@ -473,6 +525,10 @@ api.onShell((event) => {
     }
   }
   if (event.type === "picking") picking = event.on === true;
+  if (event.type === "say-line") {
+    if (event.line) startSay(event.line);
+    else endSay(null);
+  }
   if (event.type === "motion") {
     const now = performance.now() / 1000;
     if (event.name === "leave") leaveAt = now;
@@ -499,7 +555,8 @@ api.onShell((event) => {
   );
 });
 // A click on the background puts the progress bubble away; it stays away until
-// that capture is over. The idle grumble is not part of this.
+// that capture is over. The idle grumble is not part of this, and neither is a
+// line from the say inbox: a click in some other app is not an answer to it.
 let statusPutAway = false;
 api.onEvent((event) => {
   if (event.type === "bubbles-clear") {

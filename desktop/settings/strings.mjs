@@ -23,6 +23,12 @@ export const strings = {
     costumeEffects: "Costume effects",
     costumeEffectsHint:
       "Blink wears a piece for the chosen model and plays a short scene when it changes",
+    idleGrumble: "Idle chatter",
+    idleGrumbleHint:
+      "After a quiet minute Blink says a short line from the edge. Off, it stays quiet",
+    sayInbox: "Lines from other apps",
+    sayInboxHint:
+      "Other programs on this computer can hand Blink a short line to say, with up to three buttons. Shown as plain text and never sent to Claude",
     language: "Language",
     languageHint:
       "Every Blink window changes to the language you choose at once",
@@ -63,6 +69,11 @@ export const strings = {
     costumeEffects: "服裝特效",
     costumeEffectsHint:
       "依所選模型讓 Blink 穿上一件配件，切換時播放短短的變身動畫",
+    idleGrumble: "閒置碎念",
+    idleGrumbleHint: "安靜一分鐘後，Blink 會在邊緣說一句話。關閉後就不再說",
+    sayInbox: "讓其他程式透過 Blink 說話",
+    sayInboxHint:
+      "這台電腦上的其他程式可以交給 Blink 一句話和最多三個按鈕。只當純文字顯示，不會傳給 Claude",
     language: "語言",
     languageHint: "選擇後所有 Blink 視窗會立刻改用該語言",
     languageSystem: "跟隨電腦",
@@ -101,6 +112,11 @@ export const strings = {
     costumeEffects: "服装特效",
     costumeEffectsHint:
       "按所选模型让 Blink 穿上一件配饰，切换时播放简短的变身动画",
+    idleGrumble: "空闲碎碎念",
+    idleGrumbleHint: "安静一分钟后，Blink 会在边缘说一句话。关闭后就不再说",
+    sayInbox: "让其他程序通过 Blink 说话",
+    sayInboxHint:
+      "这台电脑上的其他程序可以交给 Blink 一句话和最多三个按钮。只作为纯文本显示，不会发给 Claude",
     language: "语言",
     languageHint: "选择后所有 Blink 窗口会立刻改用该语言",
     languageSystem: "跟随电脑",
@@ -140,6 +156,12 @@ export const strings = {
     costumeEffects: "コスチューム演出",
     costumeEffectsHint:
       "選んだモデルに合わせて Blink が小物を身につけ、切り替え時に短い変身シーンを流します",
+    idleGrumble: "ひとりごと",
+    idleGrumbleHint:
+      "1 分ほど静かだと Blink が端でひとこと話します。オフにすると話しません",
+    sayInbox: "ほかのアプリのひとこと",
+    sayInboxHint:
+      "このコンピューターのほかのプログラムが、短いひとことと最大 3 つのボタンを Blink に渡せます。プレーンテキストとして表示し、Claude には送りません",
     language: "言語",
     languageHint: "選ぶと Blink のすべてのウィンドウがすぐにその言語になります",
     languageSystem: "コンピューターに合わせる",
@@ -182,6 +204,12 @@ export const strings = {
     costumeEffects: "의상 효과",
     costumeEffectsHint:
       "선택한 모델에 맞는 소품을 Blink가 착용하고, 바꿀 때 짧은 변신 장면을 보여 줍니다",
+    idleGrumble: "혼잣말",
+    idleGrumbleHint:
+      "1분쯤 조용하면 Blink가 가장자리에서 한마디 합니다. 끄면 말하지 않습니다",
+    sayInbox: "다른 앱의 한마디",
+    sayInboxHint:
+      "이 컴퓨터의 다른 프로그램이 짧은 한마디와 버튼을 최대 세 개까지 Blink에게 건넬 수 있습니다. 일반 텍스트로만 보여 주고 Claude에게 보내지 않습니다",
     language: "언어",
     languageHint: "선택하면 Blink의 모든 창이 바로 그 언어로 바뀝니다",
     languageSystem: "컴퓨터와 같게",
@@ -223,6 +251,12 @@ export const strings = {
     costumeEffects: "Kostümeffekte",
     costumeEffectsHint:
       "Blink trägt ein Teil zum gewählten Modell und spielt beim Wechsel eine kurze Szene",
+    idleGrumble: "Selbstgespräche",
+    idleGrumbleHint:
+      "Nach einer ruhigen Minute sagt Blink am Rand einen kurzen Satz. Aus bleibt es still",
+    sayInbox: "Sätze von anderen Apps",
+    sayInboxHint:
+      "Andere Programme auf diesem Computer können Blink einen kurzen Satz mit bis zu drei Schaltflächen übergeben. Er wird als reiner Text gezeigt und nie an Claude gesendet",
     language: "Sprache",
     languageHint: "Alle Blink-Fenster wechseln sofort in die gewählte Sprache",
     languageSystem: "Wie der Computer",
@@ -264,6 +298,12 @@ export const strings = {
     costumeEffects: "Efectos de disfraz",
     costumeEffectsHint:
       "Blink lleva una pieza del modelo elegido y muestra una escena corta al cambiar",
+    idleGrumble: "Comentarios en reposo",
+    idleGrumbleHint:
+      "Tras un minuto de calma, Blink dice una frase corta desde el borde. Apagado, se queda callado",
+    sayInbox: "Frases de otras apps",
+    sayInboxHint:
+      "Otros programas de este equipo pueden pasarle a Blink una frase corta con hasta tres botones. Se muestra como texto sin formato y nunca se envía a Claude",
     language: "Idioma",
     languageHint:
       "Todas las ventanas de Blink cambian al instante al idioma que elijas",
@@ -309,6 +349,12 @@ export const strings = {
     costumeEffects: "Effets de costume",
     costumeEffectsHint:
       "Blink porte une pièce du modèle choisi et joue une courte scène au changement",
+    idleGrumble: "Petites phrases au repos",
+    idleGrumbleHint:
+      "Après une minute de calme, Blink dit une courte phrase depuis le bord. Désactivé, il reste silencieux",
+    sayInbox: "Phrases d'autres apps",
+    sayInboxHint:
+      "D'autres programmes de cet ordinateur peuvent confier à Blink une courte phrase avec jusqu'à trois boutons. Elle s'affiche en texte brut et n'est jamais envoyée à Claude",
     language: "Langue",
     languageHint:
       "Toutes les fenêtres de Blink passent aussitôt à la langue choisie",
@@ -353,6 +399,12 @@ export const strings = {
     costumeEffects: "Efeitos de fantasia",
     costumeEffectsHint:
       "O Blink usa uma peça do modelo escolhido e mostra uma cena curta ao trocar",
+    idleGrumble: "Comentários em repouso",
+    idleGrumbleHint:
+      "Depois de um minuto de calma, o Blink diz uma frase curta na borda. Desligado, ele fica quieto",
+    sayInbox: "Frases de outros apps",
+    sayInboxHint:
+      "Outros programas deste computador podem passar ao Blink uma frase curta com até três botões. Ela aparece como texto simples e nunca é enviada ao Claude",
     language: "Idioma",
     languageHint:
       "Todas as janelas do Blink mudam na hora para o idioma escolhido",

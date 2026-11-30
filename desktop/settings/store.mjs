@@ -7,6 +7,8 @@ import { LOCALES } from "../shared/i18n.mjs";
 const DEFAULTS = Object.freeze({
   startWithClaudeCode: true,
   costumeEffects: true,
+  idleGrumble: true,
+  sayInbox: false,
   language: "system",
 });
 const isBoolean = (value) => typeof value === "boolean";
@@ -14,6 +16,8 @@ const isLanguage = (value) => value === "system" || LOCALES.includes(value);
 const CHECKS = Object.freeze({
   startWithClaudeCode: isBoolean,
   costumeEffects: isBoolean,
+  idleGrumble: isBoolean,
+  sayInbox: isBoolean,
   language: isLanguage,
 });
 
