@@ -381,8 +381,10 @@ async function action(id) {
       grumbling: grumbling !== null,
     });
     // Idle for a minute, Blink thinks out loud. Anything that keeps it busy
-    // or any use of the app starts the quiet again.
+    // or any use of the app starts the quiet again. With the switch in
+    // Settings off it never does, and a line on show goes away.
     const busy =
+      shell.idleGrumble === false ||
       session.expression !== "idle" ||
       shell.chatOpen ||
       !!shell.drag ||

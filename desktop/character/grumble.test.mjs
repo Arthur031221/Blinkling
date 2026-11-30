@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createGrumbler } from "./grumble.mjs";
 import { strings, GRUMBLES } from "../renderer/strings.mjs";
 import { LOCALES } from "../shared/i18n.mjs";
+import { readFileSync } from "node:fs";
 
 const make = (extra = {}) => createGrumbler({ count: 8, ...extra });
 
@@ -43,6 +44,50 @@ test("busy keeps Blink quiet and starts the minute again", () => {
   assert.equal(g.tick(90_000, false), 0);
   assert.equal(g.tick(91_000, true), null, "busy takes the line away");
   assert.equal(g.tick(150_000, false), null);
+});
+
+test("kept busy, as with the switch in Settings off, Blink never says a line", () => {
+  const g = make({ random: () => 0 });
+  for (let at = 0; at <= 3_600_000; at += 1000)
+    assert.equal(g.tick(at, true), null, String(at));
+});
+
+test("turned off while a line is on show, the line goes at once and none follows", () => {
+  const g = make({ random: () => 0 });
+  assert.equal(g.tick(60_000, false), 0);
+  for (let at = 61_000; at <= 600_000; at += 1000)
+    assert.equal(g.tick(at, true), null, String(at));
+  // Turned on again, the quiet minute starts from that moment.
+  assert.equal(g.tick(659_000, false), null);
+  assert.equal(g.tick(660_000, false), 1);
+});
+
+test("the switch in Settings reaches the grumbler: stored, sent with the state, read every frame", () => {
+  const read = (file) => readFileSync(new URL(file, import.meta.url), "utf8");
+  const shell = read("../main/shell.mjs");
+  // Main reads the stored choice at start and hears a change from Settings.
+  assert.match(
+    shell,
+    /idleGrumble = settings\.store\.get\(\)\.idleGrumble !== false/,
+  );
+  assert.match(
+    shell,
+    /idleGrumbleChanged: \(on\) => \{\s*idleGrumble = on;\s*broadcast\(\);/,
+  );
+  // It goes to Blink's window in the state every window gets.
+  const snapshot = shell.slice(
+    shell.indexOf("const snapshot = () => ({"),
+    shell.indexOf("function motion("),
+  );
+  assert.match(snapshot, /^\s*idleGrumble,$/m);
+  // Off counts as busy, which is what keeps the grumbler quiet.
+  const renderer = read("../renderer/index.mjs");
+  const busy = renderer.slice(
+    renderer.indexOf("const busy ="),
+    renderer.indexOf("grumbler.tick(now, busy)"),
+  );
+  assert.ok(busy.length > 0, "the grumbler is ticked with busy");
+  assert.match(busy, /shell\.idleGrumble === false \|\|/);
 });
 
 test("a touch takes a shown line away and the quiet starts over", () => {

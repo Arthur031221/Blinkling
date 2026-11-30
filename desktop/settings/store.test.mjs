@@ -15,6 +15,7 @@ test("start with Claude Code is on until the user turns it off", async () => {
     startWithClaudeCode: true,
     language: "system",
     costumeEffects: true,
+    idleGrumble: true,
   });
 });
 
@@ -26,6 +27,19 @@ test("costume effects are on until turned off, and the choice is kept", async ()
   assert.equal(createSettingsStore(file).get().costumeEffects, false);
   assert.throws(() => createSettingsStore(file).set({ costumeEffects: "no" }));
   assert.equal(createSettingsStore(file).get().costumeEffects, false);
+});
+
+test("the idle chatter is on until turned off, and the choice is kept", async () => {
+  const dir = await home();
+  const file = join(dir, "settings.json");
+  assert.equal(createSettingsStore(file).get().idleGrumble, true);
+  createSettingsStore(file).set({ idleGrumble: false });
+  assert.equal(createSettingsStore(file).get().idleGrumble, false);
+  assert.throws(() => createSettingsStore(file).set({ idleGrumble: "no" }));
+  assert.equal(createSettingsStore(file).get().idleGrumble, false);
+  // A file written before the switch existed keeps Blink as it was.
+  await writeFile(file, '{"schemaVersion":1,"startWithClaudeCode":false}');
+  assert.equal(createSettingsStore(file).get().idleGrumble, true);
 });
 
 test("a change is written where the launcher reads it", async () => {
@@ -42,6 +56,7 @@ test("a change is written where the launcher reads it", async () => {
     startWithClaudeCode: true,
     language: "system",
     costumeEffects: true,
+    idleGrumble: true,
   });
 });
 
